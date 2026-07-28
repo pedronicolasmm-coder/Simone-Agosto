@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plano Mensal Completo — Simone Welter Bicca</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --marrom:#2C1A0E;--marrom-mid:#4A2C1A;--marrom-light:#6B3F22;
+  --amarelo:#F5A623;--amarelo-pale:#FFF8E7;
+  --creme:#FEF6EC;--creme-dark:#F0E0C4;--branco:#FFFFFF;
+  --vermelho:#E53935;--verde:#2E7D32;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--creme);color:var(--marrom);overflow-x:hidden;}
+
+.barra{position:fixed;top:0;bottom:0;width:20px;background:var(--marrom);z-index:400;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;}
+.barra.esq{left:0;}.barra.dir{right:0;}
+.bd{width:4px;height:4px;border-radius:50%;background:var(--amarelo);}
+.bd:nth-child(1){animation:pd 3s .0s ease-in-out infinite;}
+.bd:nth-child(2){animation:pd 3s .5s ease-in-out infinite;}
+.bd:nth-child(3){animation:pd 3s 1s ease-in-out infinite;}
+.bd:nth-child(4){animation:pd 3s 1.5s ease-in-out infinite;}
+.bd:nth-child(5){animation:pd 3s 2s ease-in-out infinite;}
+@keyframes pd{0%,100%{opacity:.25;transform:scale(1);}50%{opacity:1;transform:scale(1.6);}}
+.pg{margin:0 20px;}
+
+.bfly{position:absolute;pointer-events:none;}
+@keyframes fl1{0%,100%{transform:translateY(0) rotate(-3deg);}30%{transform:translateY(-18px) rotate(3deg);}60%{transform:translateY(-8px) rotate(-5deg);}80%{transform:translateY(-22px) rotate(4deg);}}
+@keyframes fl2{0%,100%{transform:translateY(0) rotate(4deg);}25%{transform:translateY(-14px) rotate(-2deg);}55%{transform:translateY(-24px) rotate(6deg);}75%{transform:translateY(-6px) rotate(-4deg);}}
+@keyframes fl3{0%,100%{transform:translateY(0) rotate(-6deg) scale(1);}40%{transform:translateY(-20px) rotate(4deg) scale(1.05);}70%{transform:translateY(-10px) rotate(-3deg) scale(.97);}}
+@keyframes spinf{to{transform:rotate(360deg);}}
+@keyframes spinrf{to{transform:rotate(-360deg);}}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg);}}
+@keyframes spinr{to{transform:translate(-50%,-50%) rotate(-360deg);}}
+@keyframes fiu{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+@keyframes grow{0%,100%{opacity:.5;transform:scaleY(1);}50%{opacity:1;transform:scaleY(1.25);}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* HERO */
+.hero{background:var(--marrom);padding:110px 60px 80px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:94vh;justify-content:center;}
+.hero-m1{position:absolute;top:50%;left:50%;width:800px;height:800px;opacity:.04;animation:spin 120s linear infinite;}
+.hero-m2{position:absolute;top:50%;left:50%;width:500px;height:500px;opacity:.055;animation:spinr 70s linear infinite;}
+.hero-tag{display:inline-block;background:rgba(245,166,35,.12);border:1px solid rgba(245,166,35,.3);color:var(--amarelo);font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;padding:7px 20px;border-radius:30px;margin-bottom:28px;position:relative;z-index:2;animation:fiu .8s ease both;}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(34px,5.5vw,80px);font-weight:900;color:#fff;line-height:.96;margin-bottom:16px;position:relative;z-index:2;animation:fiu .8s .15s ease both;}
+.hero h1 em{font-style:italic;color:var(--amarelo);}
+.hero-sub{font-size:clamp(14px,1.6vw,18px);color:rgba(255,255,255,.55);max-width:600px;line-height:1.8;margin-bottom:48px;position:relative;z-index:2;animation:fiu .8s .3s ease both;}
+.hero-pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;position:relative;z-index:2;animation:fiu .8s .45s ease both;margin-bottom:52px;}
+.hero-pill{background:rgba(245,166,35,.1);border:1px solid rgba(245,166,35,.25);color:rgba(255,255,255,.7);font-size:12px;font-weight:500;padding:7px 18px;border-radius:30px;}
+.hero-pill.red{background:rgba(229,57,53,.15);border-color:rgba(229,57,53,.3);color:rgba(255,180,178,.9);}
+.hero-scroll-line{width:1px;height:48px;background:linear-gradient(to bottom,rgba(245,166,35,.7),transparent);margin:0 auto;animation:grow 2.2s ease-in-out infinite;}
+
+/* UTILS */
+.sec-label{display:block;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--amarelo);margin-bottom:12px;}
+.sec-label.inv{color:rgba(245,166,35,.6);}
+.sec-h2{font-family:'Playfair Display',serif;font-size:clamp(22px,3vw,44px);font-weight:700;color:var(--marrom);line-height:1.15;margin-bottom:18px;}
+.sec-h2 em{font-style:italic;color:var(--amarelo);}
+.sec-h2.wh{color:#fff;}
+
+/* INSIGHTS */
+.insights{background:var(--creme);padding:90px 60px;position:relative;overflow:hidden;}
+.ins-inner{max-width:1080px;margin:0 auto;}
+.ins-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px;}
+.ins-card{background:var(--marrom);border-radius:18px;padding:28px 24px;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s;}
+.ins-card:hover{transform:translateY(-4px);box-shadow:0 14px 36px rgba(44,26,14,.2);}
+.ins-card::before{content:'';position:absolute;top:0;right:0;width:70px;height:70px;background:radial-gradient(circle at top right,rgba(245,166,35,.18),transparent 70%);}
+.ins-num{font-family:'Playfair Display',serif;font-size:40px;font-weight:900;color:rgba(245,166,35,.2);line-height:1;margin-bottom:10px;}
+.ins-titulo{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:#fff;margin-bottom:10px;line-height:1.25;}
+.ins-titulo em{font-style:italic;color:var(--amarelo);}
+.ins-eng{font-size:11px;font-weight:700;color:var(--amarelo);margin-bottom:8px;letter-spacing:.5px;}
+.ins-txt{font-size:12px;color:rgba(255,255,255,.55);line-height:1.7;}
+.ins-aprender{margin-top:12px;padding-top:12px;border-top:1px solid rgba(245,166,35,.15);}
+.ins-aprender-label{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(245,166,35,.5);margin-bottom:6px;}
+.ins-aprender-txt{font-size:12px;color:rgba(255,255,255,.65);line-height:1.6;font-style:italic;}
+
+/* CARROSSÉIS */
+.carrosseis{background:var(--marrom);padding:90px 60px;position:relative;overflow:hidden;}
+.car-inner{max-width:1080px;margin:0 auto;}
+.car-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px;}
+.car-card{background:rgba(255,255,255,.04);border:1px solid rgba(245,166,35,.14);border-radius:22px;overflow:hidden;transition:border-color .3s,transform .3s;display:flex;flex-direction:column;}
+.car-card:hover{border-color:rgba(245,166,35,.32);transform:translateY(-5px);}
+.car-head{background:rgba(245,166,35,.07);padding:16px 22px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(245,166,35,.1);}
+.car-num{font-family:'Playfair Display',serif;font-size:13px;font-style:italic;color:var(--amarelo);background:rgba(245,166,35,.15);border:1px solid rgba(245,166,35,.25);padding:4px 14px;border-radius:20px;}
+.car-formato{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;background:var(--amarelo);color:var(--marrom);padding:4px 12px;border-radius:20px;}
+.car-cards-n{font-size:10px;font-weight:600;color:rgba(255,255,255,.3);margin-left:auto;}
+.car-body{padding:24px 24px 0;flex:1;}
+.car-titulo{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:#fff;line-height:1.25;margin-bottom:10px;}
+.car-titulo em{font-style:italic;color:var(--amarelo);}
+.car-desc{font-size:13px;color:rgba(255,255,255,.5);line-height:1.7;margin-bottom:18px;}
+.car-slides{display:flex;flex-direction:column;gap:8px;margin-bottom:18px;}
+.cs{display:flex;gap:10px;align-items:flex-start;}
+.cs-num{width:22px;height:22px;border-radius:50%;background:var(--marrom);border:1px solid rgba(245,166,35,.3);color:var(--amarelo);font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+.cs-num.capa{background:var(--amarelo);color:var(--marrom);border:none;}
+.cs-num.cta{background:rgba(245,166,35,.2);border-color:rgba(245,166,35,.5);}
+.cs-txt{font-size:12px;color:rgba(255,255,255,.6);line-height:1.6;}
+.cs-txt strong{color:#fff;}
+.car-footer{padding:14px 24px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid rgba(245,166,35,.1);}
+.car-meta{font-size:11px;color:rgba(255,255,255,.25);font-style:italic;}
+.car-cta{font-size:11px;font-weight:700;background:var(--amarelo);color:var(--marrom);padding:8px 14px;border-radius:14px;line-height:1.4;text-align:center;}
+
+/* REELS */
+.reels{background:var(--creme);padding:90px 60px;position:relative;overflow:hidden;}
+.reels-inner{max-width:1080px;margin:0 auto;}
+.reels-grid{display:flex;flex-direction:column;gap:28px;margin-top:48px;}
+.reel-card{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 4px 24px rgba(44,26,14,.08);transition:transform .25s,box-shadow .25s;}
+.reel-card:hover{transform:translateY(-4px);box-shadow:0 14px 40px rgba(44,26,14,.14);}
+.reel-head{background:var(--marrom);padding:16px 26px;display:flex;align-items:center;gap:14px;}
+.reel-num{font-family:'Playfair Display',serif;font-size:13px;font-style:italic;color:var(--amarelo);background:rgba(245,166,35,.15);border:1px solid rgba(245,166,35,.25);padding:4px 14px;border-radius:20px;}
+.reel-formato{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;background:var(--amarelo);color:var(--marrom);padding:4px 12px;border-radius:20px;}
+.reel-dur{font-size:10px;font-weight:600;color:rgba(255,255,255,.35);margin-left:auto;}
+.reel-body{padding:28px 28px 0;}
+.reel-titulo{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--marrom);line-height:1.2;margin-bottom:8px;}
+.reel-titulo em{font-style:italic;color:var(--amarelo);}
+.reel-gancho{font-size:13px;color:var(--marrom-light);font-style:italic;background:var(--amarelo-pale);border-left:3px solid var(--amarelo);padding:10px 14px;border-radius:0 10px 10px 0;margin-bottom:22px;line-height:1.6;}
+.roteiro{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px;}
+.rot-bloco{border-radius:14px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:8px;}
+.rot-bloco.b1{background:var(--creme);}
+.rot-bloco.b2{background:#f0e8d6;}
+.rot-bloco.b3{background:var(--marrom);}
+.rot-tempo{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--amarelo);margin-bottom:2px;}
+.rot-nome{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--marrom-light);margin-bottom:6px;}
+.rot-bloco.b3 .rot-nome{color:rgba(255,255,255,.5);}
+.rot-script{font-size:13px;color:var(--marrom);line-height:1.65;font-style:italic;}
+.rot-bloco.b3 .rot-script{color:rgba(255,255,255,.8);}
+.rot-nota{font-size:11px;color:rgba(255,255,255,.4);margin-top:4px;line-height:1.5;}
+.reel-footer{padding:14px 28px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid rgba(0,0,0,.06);}
+.reel-dica{font-size:11px;color:#aaa;font-style:italic;}
+.reel-cta{font-size:11px;font-weight:700;background:var(--marrom);color:var(--amarelo);padding:8px 14px;border-radius:14px;}
+
+/* SEMANAS DE STORIES */
+.stories-sec{padding:90px 60px;position:relative;overflow:hidden;}
+.stories-sec.dark{background:var(--marrom);}
+.stories-sec.light{background:var(--creme);}
+.stories-inner{max-width:1080px;margin:0 auto;}
+.sem-header{margin-bottom:40px;}
+.sem-badge{display:inline-flex;align-items:center;gap:8px;background:var(--amarelo);color:var(--marrom);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:6px 16px;border-radius:20px;margin-bottom:16px;}
+.sem-h3{font-family:'Playfair Display',serif;font-size:clamp(20px,2.5vw,34px);font-weight:700;line-height:1.15;}
+.sem-h3.wh{color:#fff;}
+.sem-h3.dk{color:var(--marrom);}
+.sem-h3 em{font-style:italic;color:var(--amarelo);}
+.sem-sub{font-size:14px;margin-top:8px;line-height:1.7;}
+.sem-sub.wh{color:rgba(255,255,255,.45);}
+.sem-sub.dk{color:var(--marrom-light);}
+
+.seq-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.seq-card{border-radius:18px;overflow:hidden;}
+.seq-card.dark-card{background:rgba(255,255,255,.04);border:1px solid rgba(245,166,35,.14);}
+.seq-card.light-card{background:#fff;box-shadow:0 4px 20px rgba(44,26,14,.08);}
+
+.seq-head{padding:14px 20px;display:flex;align-items:center;gap:10px;}
+.seq-head.dark-head{background:rgba(245,166,35,.08);border-bottom:1px solid rgba(245,166,35,.1);}
+.seq-head.light-head{background:var(--marrom);border-bottom:none;}
+.seq-n{font-family:'Playfair Display',serif;font-size:12px;font-style:italic;padding:3px 12px;border-radius:16px;}
+.seq-n.yel{background:rgba(245,166,35,.15);border:1px solid rgba(245,166,35,.25);color:var(--amarelo);}
+.seq-n.dark{background:rgba(245,166,35,.15);border:1px solid rgba(245,166,35,.25);color:var(--amarelo);}
+.seq-obj-badge{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 10px;border-radius:14px;}
+.seq-obj-badge.eng{background:rgba(245,166,35,.15);color:var(--amarelo);}
+.seq-obj-badge.edu{background:rgba(46,125,50,.2);color:#81C784;}
+.seq-obj-badge.vnd{background:rgba(229,57,53,.15);color:#EF9A9A;}
+.seq-obj-badge.ps{background:rgba(100,100,200,.2);color:#9FA8DA;}
+.seq-conexao{font-size:10px;color:rgba(255,255,255,.3);margin-left:auto;font-style:italic;}
+.seq-conexao.dk{color:rgba(44,26,14,.4);}
+
+.seq-body{padding:18px 20px 16px;}
+.seq-objetivo{font-size:11px;font-style:italic;margin-bottom:14px;padding-left:12px;border-left:2px solid rgba(245,166,35,.25);}
+.seq-objetivo.wh{color:rgba(255,255,255,.35);}
+.seq-objetivo.dk{color:var(--marrom-light);}
+
+.story-list{display:flex;flex-direction:column;gap:8px;}
+.st-item{display:flex;gap:10px;align-items:flex-start;}
+.st-num{width:20px;height:20px;border-radius:50%;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+.st-num.y{background:var(--amarelo);color:var(--marrom);}
+.st-num.d{background:rgba(245,166,35,.15);border:1px solid rgba(245,166,35,.3);color:var(--amarelo);}
+.st-num.m{background:var(--marrom);border:1px solid rgba(245,166,35,.2);color:var(--amarelo);}
+.st-txt{font-size:12px;line-height:1.6;}
+.st-txt.wh{color:rgba(255,255,255,.6);}
+.st-txt.dk{color:#5A3D28;}
+.st-txt strong{font-weight:700;}
+.st-txt.wh strong{color:#fff;}
+.st-txt.dk strong{color:var(--marrom);}
+.st-cta{margin-top:2px;display:inline-block;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;background:var(--amarelo);color:var(--marrom);padding:4px 10px;border-radius:10px;}
+
+/* TABELA */
+.tabela{background:var(--creme);padding:90px 60px;}
+.tab-inner{max-width:1080px;margin:0 auto;}
+.tab{width:100%;border-collapse:collapse;margin-top:32px;border-radius:18px;overflow:hidden;box-shadow:0 6px 30px rgba(44,26,14,.1);}
+.tab th{background:var(--marrom);color:var(--amarelo);font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:14px 16px;text-align:left;}
+.tab td{padding:12px 16px;font-size:12px;border-bottom:1px solid rgba(0,0,0,.06);background:#fff;color:var(--marrom);}
+.tab tr:last-child td{border-bottom:none;}
+.tab tr:nth-child(even) td{background:var(--amarelo-pale);}
+.b-r{background:var(--marrom);color:var(--amarelo);font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;}
+.b-c{background:var(--creme-dark);color:var(--marrom);font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;}
+.b-s{background:var(--vermelho);color:#fff;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;}
+.b-st{background:rgba(245,166,35,.2);color:var(--marrom);font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;}
+.sem-divider td{background:var(--marrom) !important;color:var(--amarelo) !important;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:10px 16px;}
+
+/* CTA FINAL */
+.cta-fim{background:var(--marrom);padding:100px 60px;position:relative;overflow:hidden;text-align:center;}
+.cta-fim-inner{max-width:700px;margin:0 auto;position:relative;z-index:2;}
+.cta-fim h2{font-family:'Playfair Display',serif;font-size:clamp(28px,4.5vw,58px);font-weight:900;color:#fff;line-height:1.1;margin-bottom:20px;}
+.cta-fim h2 em{font-style:italic;color:var(--amarelo);}
+.cta-fim p{font-size:16px;color:rgba(255,255,255,.5);line-height:1.75;margin-bottom:44px;}
+.btn-y{display:inline-block;background:var(--amarelo);color:var(--marrom);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:14px 32px;border-radius:30px;text-decoration:none;transition:transform .2s,box-shadow .2s;}
+.btn-y:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(245,166,35,.4);}
+
+footer{background:var(--marrom-mid);padding:28px 60px;display:flex;align-items:center;justify-content:space-between;}
+.foot-logo{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:#fff;}
+.foot-logo em{font-style:italic;color:var(--amarelo);}
+.foot-txt{font-size:11px;color:rgba(255,255,255,.3);}
+.foot-ig{font-size:11px;font-weight:600;color:rgba(245,166,35,.65);text-decoration:none;}
+
+@media(max-width:900px){
+  .ins-grid,.car-grid,.seq-grid{grid-template-columns:1fr;}
+  .roteiro{grid-template-columns:1fr;}
+  .hero,.insights,.carrosseis,.reels,.stories-sec,.tabela,.cta-fim{padding-left:28px;padding-right:28px;}
+  footer{flex-direction:column;gap:10px;text-align:center;padding:24px 28px;}
+}
+</style>
+</head>
+<body>
+
+<div class="barra esq"><div class="bd"></div><div class="bd"></div><div class="bd"></div><div class="bd"></div><div class="bd"></div></div>
+<div class="barra dir"><div class="bd"></div><div class="bd"></div><div class="bd"></div><div class="bd"></div><div class="bd"></div></div>
+
+<div class="pg">
+
+<!-- HERO -->
+<section class="hero">
+  <svg class="hero-m1" viewBox="0 0 500 500" fill="none"><g stroke="#F5A623" stroke-width=".5"><circle cx="250" cy="250" r="240"/><circle cx="250" cy="250" r="195"/><circle cx="250" cy="250" r="150"/><circle cx="250" cy="250" r="105"/><circle cx="250" cy="250" r="60"/><ellipse cx="250" cy="72" rx="18" ry="62" transform="rotate(0 250 250)"/><ellipse cx="250" cy="72" rx="18" ry="62" transform="rotate(30 250 250)"/><ellipse cx="250" cy="72" rx="18" ry="62" transform="rotate(60 250 250)"/><ellipse cx="250" cy="72" rx="18" ry="62" transform="rotate(90 250 250)"/><ellipse cx="250" cy="72" rx="18" ry="62" transform="rotate(120 250 250)"/><ellipse cx="250" cy="72" rx="18" ry="62" transform="rotate(150 250 250)"/><ellipse cx="250" cy="72" rx="18" ry="62" transform="rotate(180 250 250)"/><ellipse cx="250" cy="72" rx="18" ry="62" transform="rotate(210 250 250)"/><ellipse cx="250" cy="72" rx="18" ry="62" transform="rotate(240 250 250)"/><ellipse cx="250" cy="72" rx="18" ry="62" transform="rotate(270 250 250)"/><ellipse cx="250" cy="72" rx="18" ry="62" transform="rotate(300 250 250)"/><ellipse cx="250" cy="72" rx="18" ry="62" transform="rotate(330 250 250)"/><line x1="250" y1="10" x2="250" y2="490" stroke-width=".3"/><line x1="10" y1="250" x2="490" y2="250" stroke-width=".3"/></g></svg>
+  <svg class="hero-m2" viewBox="0 0 400 400" fill="none"><g stroke="#F5A623" stroke-width=".55"><circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="145"/><circle cx="200" cy="200" r="100"/><ellipse cx="200" cy="65" rx="14" ry="52" transform="rotate(0 200 200)"/><ellipse cx="200" cy="65" rx="14" ry="52" transform="rotate(45 200 200)"/><ellipse cx="200" cy="65" rx="14" ry="52" transform="rotate(90 200 200)"/><ellipse cx="200" cy="65" rx="14" ry="52" transform="rotate(135 200 200)"/><ellipse cx="200" cy="65" rx="14" ry="52" transform="rotate(180 200 200)"/><ellipse cx="200" cy="65" rx="14" ry="52" transform="rotate(225 200 200)"/><ellipse cx="200" cy="65" rx="14" ry="52" transform="rotate(270 200 200)"/><ellipse cx="200" cy="65" rx="14" ry="52" transform="rotate(315 200 200)"/></g></svg>
+
+  <div class="bfly" style="top:14%;left:5%;width:68px;animation:fl1 4.5s ease-in-out infinite;"><svg viewBox="0 0 80 60" fill="none"><path d="M40 30 Q20 5 5 15 Q0 30 20 35 Q30 38 40 30Z" fill="#F5A623" opacity=".95"/><path d="M40 30 Q60 5 75 15 Q80 30 60 35 Q50 38 40 30Z" fill="#F5A623" opacity=".7"/><path d="M40 30 Q22 50 8 44 Q4 30 22 28 Q31 27 40 30Z" fill="#F5A623" opacity=".42"/><path d="M40 30 Q58 50 72 44 Q76 30 58 28 Q49 27 40 30Z" fill="#F5A623" opacity=".25"/><circle cx="40" cy="30" r="2.2" fill="#F5A623"/></svg></div>
+  <div class="bfly" style="bottom:18%;right:6%;width:52px;animation:fl2 5.5s ease-in-out infinite;animation-delay:.9s;"><svg viewBox="0 0 80 60" fill="none"><path d="M40 30 Q20 5 5 15 Q0 30 20 35 Q30 38 40 30Z" fill="#F5A623" opacity=".7"/><path d="M40 30 Q60 5 75 15 Q80 30 60 35 Q50 38 40 30Z" fill="#F5A623" opacity=".5"/><path d="M40 30 Q22 50 8 44 Q4 30 22 28 Q31 27 40 30Z" fill="#F5A623" opacity=".28"/><path d="M40 30 Q58 50 72 44 Q76 30 58 28 Q49 27 40 30Z" fill="#F5A623" opacity=".16"/></svg></div>
+  <div class="bfly" style="top:28%;right:12%;width:36px;animation:fl3 7s ease-in-out infinite;animation-delay:2.2s;opacity:.5;"><svg viewBox="0 0 80 60" fill="none"><path d="M40 30 Q20 5 5 15 Q0 30 20 35 Q30 38 40 30Z" fill="#F5A623"/><path d="M40 30 Q60 5 75 15 Q80 30 60 35 Q50 38 40 30Z" fill="#F5A623" opacity=".7"/><path d="M40 30 Q22 50 8 44 Q4 30 22 28 Q31 27 40 30Z" fill="#F5A623" opacity=".4"/><path d="M40 30 Q58 50 72 44 Q76 30 58 28 Q49 27 40 30Z" fill="#F5A623" opacity=".22"/></svg></div>
+
+  <span class="hero-tag">@simonewelterb · Plano Mensal Completo</span>
+  <h1>Plano completo:<br><em>carrosséis, reels</em><br>e <em>stories</em> — 4 semanas</h1>
+  <p class="hero-sub">Baseado na análise real do perfil. Os conteúdos que mais engajaram + 2 carrosséis novos, 3 reels com roteiro completo e 8 sequências de stories para o mês inteiro.</p>
+  <div class="hero-pills">
+    <span class="hero-pill">📊 Análise do perfil real</span>
+    <span class="hero-pill">📋 2 Carrosséis novos</span>
+    <span class="hero-pill">🎥 3 Reels com roteiro</span>
+    <span class="hero-pill">📱 8 Sequências de stories</span>
+    <span class="hero-pill red">📣 Segmentado para RS</span>
+  </div>
+  <div class="hero-scroll-line"></div>
+</section>
+
+<!-- INSIGHTS -->
+<section class="insights">
+  <div style="position:absolute;top:-60px;right:-60px;width:340px;height:340px;opacity:.05;pointer-events:none;"><svg viewBox="0 0 400 400" fill="none" style="width:100%;height:100%;animation:spinf 80s linear infinite;"><g stroke="#F5A623" stroke-width=".7"><circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="150"/><circle cx="200" cy="200" r="110"/><ellipse cx="200" cy="65" rx="16" ry="55" transform="rotate(0 200 200)"/><ellipse cx="200" cy="65" rx="16" ry="55" transform="rotate(40 200 200)"/><ellipse cx="200" cy="65" rx="16" ry="55" transform="rotate(80 200 200)"/><ellipse cx="200" cy="65" rx="16" ry="55" transform="rotate(120 200 200)"/><ellipse cx="200" cy="65" rx="16" ry="55" transform="rotate(160 200 200)"/><ellipse cx="200" cy="65" rx="16" ry="55" transform="rotate(200 200 200)"/><ellipse cx="200" cy="65" rx="16" ry="55" transform="rotate(240 200 200)"/><ellipse cx="200" cy="65" rx="16" ry="55" transform="rotate(280 200 200)"/><ellipse cx="200" cy="65" rx="16" ry="55" transform="rotate(320 200 200)"/></g></svg></div>
+  <div class="ins-inner">
+    <span class="sec-label">O que o perfil mostrou</span>
+    <h2 class="sec-h2">3 conteúdos que <em>mais engajaram</em></h2>
+    <div class="ins-grid reveal">
+      <div class="ins-card">
+        <div class="ins-num">72</div>
+        <div class="ins-eng">72 curtidas · 3 comentários</div>
+        <div class="ins-titulo">"Eu escuto você, faço um diagnóstico da <em>receptividade..."</em></div>
+        <div class="ins-txt">Apresenta o método de forma transparente com números concretos: 20h, 2 encontros por semana. Isso gera sensação de método sério, não palestra motivacional.</div>
+        <div class="ins-aprender">
+          <div class="ins-aprender-label">Replicar isso</div>
+          <div class="ins-aprender-txt">Explicar o passo a passo com dados concretos gera mais confiança do que falar em benefícios genéricos.</div>
+        </div>
+      </div>
+      <div class="ins-card">
+        <div class="ins-num">68</div>
+        <div class="ins-eng">68 curtidas · 2 comentários</div>
+        <div class="ins-titulo">"Chefe que grita não lidera. E isso está <em>custando dinheiro."</em></div>
+        <div class="ins-txt">Gancho provocativo que divide opinião. Estrutura: problema, causa raiz e consequência financeira. CTA claro e comercial.</div>
+        <div class="ins-aprender">
+          <div class="ins-aprender-label">Replicar isso</div>
+          <div class="ins-aprender-txt">Abrir com afirmação provocativa e sempre traduzir o problema em custo real: dinheiro, tempo, retenção.</div>
+        </div>
+      </div>
+      <div class="ins-card">
+        <div class="ins-num">52</div>
+        <div class="ins-eng">52 curtidas · 7 comentários (mais comentado)</div>
+        <div class="ins-titulo">"Sua empresa tem funcionário registrado e nunca fez levantamento de <em>saúde mental"</em></div>
+        <div class="ins-txt">Não usa termo técnico como gancho. Começa pela consequência: "isso é risco real". Explica a lei em linguagem simples e termina citando multa e afastamento.</div>
+        <div class="ins-aprender">
+          <div class="ins-aprender-label">Replicar isso</div>
+          <div class="ins-aprender-txt">Em assunto técnico ou jurídico, sempre começar pela dor concreta e só depois explicar o nome da lei.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARROSSÉIS -->
+<section class="carrosseis">
+  <div style="position:absolute;top:50%;left:50%;width:700px;height:700px;opacity:.025;pointer-events:none;transform:translate(-50%,-50%);"><svg viewBox="0 0 500 500" fill="none" style="width:100%;height:100%;animation:spinrf 110s linear infinite;"><g stroke="#F5A623" stroke-width=".4"><circle cx="250" cy="250" r="240"/><circle cx="250" cy="250" r="190"/><circle cx="250" cy="250" r="140"/><ellipse cx="250" cy="68" rx="20" ry="68" transform="rotate(0 250 250)"/><ellipse cx="250" cy="68" rx="20" ry="68" transform="rotate(36 250 250)"/><ellipse cx="250" cy="68" rx="20" ry="68" transform="rotate(72 250 250)"/><ellipse cx="250" cy="68" rx="20" ry="68" transform="rotate(108 250 250)"/><ellipse cx="250" cy="68" rx="20" ry="68" transform="rotate(144 250 250)"/><ellipse cx="250" cy="68" rx="20" ry="68" transform="rotate(180 250 250)"/><ellipse cx="250" cy="68" rx="20" ry="68" transform="rotate(216 250 250)"/><ellipse cx="250" cy="68" rx="20" ry="68" transform="rotate(252 250 250)"/><ellipse cx="250" cy="68" rx="20" ry="68" transform="rotate(288 250 250)"/><ellipse cx="250" cy="68" rx="20" ry="68" transform="rotate(324 250 250)"/></g></svg></div>
+  <div class="bfly" style="top:8%;right:4%;width:48px;animation:fl2 6s ease-in-out infinite;animation-delay:.4s;opacity:.3;"><svg viewBox="0 0 80 60" fill="none"><path d="M40 30 Q20 5 5 15 Q0 30 20 35 Q30 38 40 30Z" fill="#F5A623"/><path d="M40 30 Q60 5 75 15 Q80 30 60 35 Q50 38 40 30Z" fill="#F5A623" opacity=".7"/><path d="M40 30 Q22 50 8 44 Q4 30 22 28 Q31 27 40 30Z" fill="#F5A623" opacity=".4"/><path d="M40 30 Q58 50 72 44 Q76 30 58 28 Q49 27 40 30Z" fill="#F5A623" opacity=".22"/></svg></div>
+
+  <div class="car-inner">
+    <span class="sec-label inv">Novos Carrosséis</span>
+    <h2 class="sec-h2 wh">2 carrosséis baseados <em>no que funcionou</em></h2>
+    <div class="car-grid reveal">
+      <div class="car-card">
+        <div class="car-head">
+          <span class="car-num">C1</span>
+          <span class="car-formato">Carrossel</span>
+          <span class="car-cards-n">5 cards</span>
+        </div>
+        <div class="car-body">
+          <div class="car-titulo">"Ele nunca falta, nunca reclama. E mesmo assim sua equipe <em>não entrega o que podia."</em></div>
+          <p class="car-desc">Expõe o ponto cego do gestor que aceita atendimento mediano achando que é o teto possível da equipe.</p>
+          <div class="car-slides">
+            <div class="cs"><div class="cs-num capa">C</div><div class="cs-txt"><strong>Capa:</strong> a frase título como gancho de identificação</div></div>
+            <div class="cs"><div class="cs-num">2</div><div class="cs-txt"><strong>O cenário:</strong> a empresa aceita atendimento mediano achando que é o máximo que a equipe consegue entregar</div></div>
+            <div class="cs"><div class="cs-num">3</div><div class="cs-txt"><strong>A causa raiz:</strong> ninguém nunca fez um diagnóstico real de como a equipe se comporta com o cliente</div></div>
+            <div class="cs"><div class="cs-num">4</div><div class="cs-txt"><strong>A consequência silenciosa:</strong> cliente insatisfeito não reclama, só não volta e não indica</div></div>
+            <div class="cs"><div class="cs-num cta">5</div><div class="cs-txt"><strong>CTA:</strong> diagnóstico de receptividade + treinamento sob medida</div></div>
+          </div>
+        </div>
+        <div class="car-footer">
+          <span class="car-meta">Hotel, clínica, escola, loja de médio porte no interior do RS</span>
+          <span class="car-cta">Me chama no direct ou acessa o link da bio</span>
+        </div>
+      </div>
+
+      <div class="car-card">
+        <div class="car-head">
+          <span class="car-num">C2</span>
+          <span class="car-formato">Carrossel</span>
+          <span class="car-cards-n">5 cards</span>
+        </div>
+        <div class="car-body">
+          <div class="car-titulo">"Sua prefeitura já tem o mapeamento de riscos que <em>a lei exige?</em>"</div>
+          <p class="car-desc">Direcionado a gestores públicos. Usa o caso real da Prefeitura de São Miguel das Missões como prova social.</p>
+          <div class="car-slides">
+            <div class="cs"><div class="cs-num capa">C</div><div class="cs-txt"><strong>Capa:</strong> a pergunta gancho direcionada a gestores públicos</div></div>
+            <div class="cs"><div class="cs-num">2</div><div class="cs-txt"><strong>Contexto:</strong> a exigência não vale só para empresa privada, servidor público também está exposto a sobrecarga e conflito</div></div>
+            <div class="cs"><div class="cs-num">3</div><div class="cs-txt"><strong>O risco:</strong> fiscalização, passivo e desgaste da equipe que atende a população</div></div>
+            <div class="cs"><div class="cs-num">4</div><div class="cs-txt"><strong>A solução:</strong> diagnóstico, plano de ação, documentação e formação de liderança</div></div>
+            <div class="cs"><div class="cs-num cta">5</div><div class="cs-txt"><strong>Prova social + CTA:</strong> cita a capacitação feita na Prefeitura de São Miguel das Missões</div></div>
+          </div>
+        </div>
+        <div class="car-footer">
+          <span class="car-meta">Caso real local da região missioneira · prova forte</span>
+          <span class="car-cta">Me chama no direct ou acessa o link da bio</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REELS -->
+<section class="reels">
+  <div style="position:absolute;bottom:-50px;left:-50px;width:300px;height:300px;opacity:.06;pointer-events:none;"><svg viewBox="0 0 400 400" fill="none" style="width:100%;height:100%;animation:spinf 65s linear infinite;"><g stroke="#F5A623" stroke-width=".7"><circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="145"/><circle cx="200" cy="200" r="100"/><ellipse cx="200" cy="65" rx="16" ry="55" transform="rotate(0 200 200)"/><ellipse cx="200" cy="65" rx="16" ry="55" transform="rotate(60 200 200)"/><ellipse cx="200" cy="65" rx="16" ry="55" transform="rotate(120 200 200)"/><ellipse cx="200" cy="65" rx="16" ry="55" transform="rotate(180 200 200)"/><ellipse cx="200" cy="65" rx="16" ry="55" transform="rotate(240 200 200)"/><ellipse cx="200" cy="65" rx="16" ry="55" transform="rotate(300 200 200)"/></g></svg></div>
+  <div class="reels-inner">
+    <span class="sec-label">Novos Reels</span>
+    <h2 class="sec-h2">3 reels com roteiro <em>completo para gravar</em></h2>
+    <div class="reels-grid">
+
+      <div class="reel-card reveal">
+        <div class="reel-head">
+          <span class="reel-num">R1</span>
+          <span class="reel-formato">Reel · até 40s</span>
+          <span class="reel-dur">Diagnóstico de Receptividade</span>
+        </div>
+        <div class="reel-body">
+          <div class="reel-titulo">Quanto você perdeu esse mês com funcionário que <em>entrou e saiu?</em></div>
+          <div class="reel-gancho">Gancho: "Quanto você perdeu esse mês com funcionário que entrou e saiu?"</div>
+          <div class="roteiro">
+            <div class="rot-bloco b1"><div class="rot-tempo">0 — 12s</div><div class="rot-nome">O problema</div><p class="rot-script">"Cada vez que um funcionário pede demissão ou é demitido, você gasta em média 3 meses do salário dele só para repor. Processo seletivo, tempo do gestor, erros do novo enquanto aprende. Isso sem contar o cliente que foi mal atendido no meio disso tudo."</p></div>
+            <div class="rot-bloco b2"><div class="rot-tempo">12 — 28s</div><div class="rot-nome">A causa</div><p class="rot-script">"Empresa com equipe treinada tem menos funcionário saindo, cliente que volta e indica, e gestor que para de apagar incêndio e começa a focar no crescimento. Empresas que investem em treinamento registram em média 27% mais faturamento em 12 meses."</p></div>
+            <div class="rot-bloco b3"><div class="rot-tempo">28 — 40s</div><div class="rot-nome">A solução + CTA</div><p class="rot-script">"Não é gasto. É o investimento que aparece direto no seu resultado. Me chama no direct ou acessa o link da bio e a gente vê como funciona para a sua empresa."</p><p class="rot-nota">Tom: direto, quem conhece o problema</p></div>
+          </div>
+        </div>
+        <div class="reel-footer">
+          <span class="reel-dica">Gravar direto pra câmera · fundo neutro</span>
+          <span class="reel-cta">Me chama no direct ou acessa o link da bio</span>
+        </div>
+      </div>
+
+      <div class="reel-card reveal">
+        <div class="reel-head">
+          <span class="reel-num">R2</span>
+          <span class="reel-formato">Reel · até 40s</span>
+          <span class="reel-dur">NR1 · Riscos Psicossociais</span>
+        </div>
+        <div class="reel-body">
+          <div class="reel-titulo">Desde 2025, sua empresa pode ser <em>multada pelo clima da equipe.</em></div>
+          <div class="reel-gancho">Gancho: "Desde 2025, sua empresa pode ser multada por causa do clima da equipe."</div>
+          <div class="roteiro">
+            <div class="rot-bloco b1"><div class="rot-tempo">0 — 12s</div><div class="rot-nome">O alerta</div><p class="rot-script">"Toda empresa com carteira assinada agora é obrigada por lei a mapear o que está deixando a equipe estressada, sobrecarregada ou em conflito."</p></div>
+            <div class="rot-bloco b2"><div class="rot-tempo">12 — 28s</div><div class="rot-nome">A consequência real</div><p class="rot-script">"Funcionário afastado por ansiedade ou burnout vira processo trabalhista. Quem não tem a documentação certa fica exposto a multa numa fiscalização."</p></div>
+            <div class="rot-bloco b3"><div class="rot-tempo">28 — 40s</div><div class="rot-nome">A solução + CTA</div><p class="rot-script">"Diagnóstico completo com mapeamento, relatório, plano de ação e toda a documentação organizada."</p><p class="rot-nota">Tom: autoridade, urgência sem alarmismo</p></div>
+          </div>
+        </div>
+        <div class="reel-footer">
+          <span class="reel-dica">Blazer · postura de autoridade · fundo limpo</span>
+          <span class="reel-cta">Me chama no direct ou acessa o link da bio</span>
+        </div>
+      </div>
+
+      <div class="reel-card reveal">
+        <div class="reel-head">
+          <span class="reel-num">R3</span>
+          <span class="reel-formato">Reel · até 40s</span>
+          <span class="reel-dur">Liderança · Setor Público</span>
+        </div>
+        <div class="reel-body">
+          <div class="reel-titulo">Servidor desmotivado <em>também é resultado de gestão.</em></div>
+          <div class="reel-gancho">Gancho: "Servidor desmotivado também é resultado de gestão."</div>
+          <div class="roteiro">
+            <div class="rot-bloco b1"><div class="rot-tempo">0 — 12s</div><div class="rot-nome">O problema</div><p class="rot-script">"Secretaria onde o líder grita ou não sabe resolver conflito trava. A equipe para, o gestor carrega tudo e o cidadão sente no atendimento."</p></div>
+            <div class="rot-bloco b2"><div class="rot-tempo">12 — 28s</div><div class="rot-nome">A consequência</div><p class="rot-script">"Atendimento pior para o cidadão, clima interno pesado e gestor que nunca para de apagar incêndio."</p></div>
+            <div class="rot-bloco b3"><div class="rot-tempo">28 — 40s</div><div class="rot-nome">Prova + CTA</div><p class="rot-script">"A Prefeitura de São Miguel das Missões já fez. Secretários, diretores e servidores capacitados. O resultado aparece nas pessoas."</p><p class="rot-nota">Tom: institucional, fala com gestor público</p></div>
+          </div>
+        </div>
+        <div class="reel-footer">
+          <span class="reel-dica">Pode usar fotos reais do treinamento da Prefeitura</span>
+          <span class="reel-cta">Me chama no direct ou acessa o link da bio</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SEMANA 1 -->
+<section class="stories-sec dark">
+  <div style="position:absolute;top:50%;left:50%;width:600px;height:600px;opacity:.025;pointer-events:none;transform:translate(-50%,-50%);"><svg viewBox="0 0 400 400" fill="none" style="width:100%;height:100%;animation:spinf 90s linear infinite;"><g stroke="#F5A623" stroke-width=".5"><circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="145"/><circle cx="200" cy="200" r="100"/><ellipse cx="200" cy="65" rx="14" ry="52" transform="rotate(0 200 200)"/><ellipse cx="200" cy="65" rx="14" ry="52" transform="rotate(45 200 200)"/><ellipse cx="200" cy="65" rx="14" ry="52" transform="rotate(90 200 200)"/><ellipse cx="200" cy="65" rx="14" ry="52" transform="rotate(135 200 200)"/><ellipse cx="200" cy="65" rx="14" ry="52" transform="rotate(180 200 200)"/><ellipse cx="200" cy="65" rx="14" ry="52" transform="rotate(225 200 200)"/><ellipse cx="200" cy="65" rx="14" ry="52" transform="rotate(270 200 200)"/><ellipse cx="200" cy="65" rx="14" ry="52" transform="rotate(315 200 200)"/></g></svg></div>
+  <div class="stories-inner">
+    <div class="sem-header reveal">
+      <span class="sem-badge">📱 Semana 1</span>
+      <h3 class="sem-h3 wh">Stories conectados ao <em>Reel R1</em> e ao <em>Carrossel C1</em></h3>
+      <p class="sem-sub wh">2 sequências · engajamento + educação</p>
+    </div>
+    <div class="seq-grid reveal">
+      <div class="seq-card dark-card">
+        <div class="seq-head dark-head">
+          <span class="seq-n yel">Seq. 1</span>
+          <span class="seq-obj-badge eng">Engajamento</span>
+          <span class="seq-conexao">Conectado ao R1</span>
+        </div>
+        <div class="seq-body">
+          <p class="seq-objetivo wh">Fazer o gestor se reconhecer e interagir antes de vender.</p>
+          <div class="story-list">
+            <div class="st-item"><div class="st-num d">1</div><div class="st-txt wh">Repost do reel R1 com texto: <strong>"Isso acontece na sua equipe?"</strong></div></div>
+            <div class="st-item"><div class="st-num d">2</div><div class="st-txt wh">Enquete: <strong>"Seu time atende de verdade ou no automático?"</strong> Sim / Às vezes</div></div>
+            <div class="st-item"><div class="st-num d">3</div><div class="st-txt wh">Caixinha: <strong>"Conta pra mim: qual frase sua equipe mais repete no atendimento?"</strong></div></div>
+            <div class="st-item"><div class="st-num y">4</div><div class="st-txt wh"><strong>CTA:</strong> "Quer saber se sua equipe está no automático? Me chama no direct ou acessa o link da bio." <span class="st-cta">CTA</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="seq-card dark-card">
+        <div class="seq-head dark-head">
+          <span class="seq-n yel">Seq. 2</span>
+          <span class="seq-obj-badge edu">Educação</span>
+          <span class="seq-conexao">Conectado ao C1</span>
+        </div>
+        <div class="seq-body">
+          <p class="seq-objetivo wh">Reforçar o carrossel e gerar salvamentos.</p>
+          <div class="story-list">
+            <div class="st-item"><div class="st-num d">1</div><div class="st-txt wh">Dado provocativo: <strong>"Cliente insatisfeito não reclama. Ele só some."</strong></div></div>
+            <div class="st-item"><div class="st-num d">2</div><div class="st-txt wh">Print de um card do carrossel com legenda: <strong>"Salva esse post pra reler com sua equipe"</strong></div></div>
+            <div class="st-item"><div class="st-num d">3</div><div class="st-txt wh">Bastidores: ela preparando um treinamento (prova de processo real)</div></div>
+            <div class="st-item"><div class="st-num y">4</div><div class="st-txt wh"><strong>CTA:</strong> "Me chama no direct ou acessa o link da bio." <span class="st-cta">CTA</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEMANA 2 -->
+<section class="stories-sec light">
+  <div class="stories-inner">
+    <div class="sem-header reveal">
+      <span class="sem-badge">📱 Semana 2</span>
+      <h3 class="sem-h3 dk">Stories conectados ao <em>Reel R2</em> (NR1) e ao <em>Carrossel C2</em> (setor público)</h3>
+      <p class="sem-sub dk">2 sequências · venda + prova social</p>
+    </div>
+    <div class="seq-grid reveal">
+      <div class="seq-card light-card">
+        <div class="seq-head light-head">
+          <span class="seq-n dark">Seq. 3</span>
+          <span class="seq-obj-badge vnd">Venda</span>
+          <span class="seq-conexao dk">Conectado ao R2 · NR1</span>
+        </div>
+        <div class="seq-body">
+          <p class="seq-objetivo dk">Converter quem assistiu o reel e ainda não chamou no direct.</p>
+          <div class="story-list">
+            <div class="st-item"><div class="st-num m">1</div><div class="st-txt dk">Repost do reel sobre NR1</div></div>
+            <div class="st-item"><div class="st-num m">2</div><div class="st-txt dk">Enquete: <strong>"Sua empresa já tem esse documento?"</strong> Sim / Não / Não sabia que precisava</div></div>
+            <div class="st-item"><div class="st-num m">3</div><div class="st-txt dk">Card educativo: <strong>multa e passivo trabalhista em linguagem simples</strong></div></div>
+            <div class="st-item"><div class="st-num m">4</div><div class="st-txt dk">Bastidor: agenda de diagnósticos do mês (senso de disponibilidade real)</div></div>
+            <div class="st-item"><div class="st-num y">5</div><div class="st-txt dk"><strong>CTA:</strong> "Me chama no direct ou acessa o link da bio." <span class="st-cta">CTA</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="seq-card light-card">
+        <div class="seq-head light-head">
+          <span class="seq-n dark">Seq. 4</span>
+          <span class="seq-obj-badge ps">Prova Social</span>
+          <span class="seq-conexao dk">Conectado ao C2 · Setor Público</span>
+        </div>
+        <div class="seq-body">
+          <p class="seq-objetivo dk">Mostrar resultado real para atrair outros gestores públicos da região.</p>
+          <div class="story-list">
+            <div class="st-item"><div class="st-num m">1</div><div class="st-txt dk">Fotos reais de bastidor do treinamento na Prefeitura de São Miguel das Missões</div></div>
+            <div class="st-item"><div class="st-num m">2</div><div class="st-txt dk">Print de depoimento real de participante (com autorização)</div></div>
+            <div class="st-item"><div class="st-num m">3</div><div class="st-txt dk">Frase: <strong>"Isso não é só discurso. É investimento que retorna."</strong></div></div>
+            <div class="st-item"><div class="st-num y">4</div><div class="st-txt dk"><strong>CTA:</strong> "Quer levar isso pra sua gestão? Me chama no direct ou acessa o link da bio." <span class="st-cta">CTA</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEMANA 3 -->
+<section class="stories-sec dark">
+  <div class="stories-inner">
+    <div class="sem-header reveal">
+      <span class="sem-badge">📱 Semana 3</span>
+      <h3 class="sem-h3 wh">Stories conectados ao <em>Reel "equipe no automático"</em> e ao <em>Carrossel "chefe que grita"</em></h3>
+      <p class="sem-sub wh">2 sequências · engajamento + posicionamento</p>
+    </div>
+    <div class="seq-grid reveal">
+      <div class="seq-card dark-card">
+        <div class="seq-head dark-head">
+          <span class="seq-n yel">Seq. 5</span>
+          <span class="seq-obj-badge eng">Engajamento</span>
+          <span class="seq-conexao">Reel "equipe no automático"</span>
+        </div>
+        <div class="seq-body">
+          <p class="seq-objetivo wh">Gerar interação e puxar para o direct de forma natural.</p>
+          <div class="story-list">
+            <div class="st-item"><div class="st-num d">1</div><div class="st-txt wh">Repost do reel com texto: <strong>"Sua equipe está assim?"</strong></div></div>
+            <div class="st-item"><div class="st-num d">2</div><div class="st-txt wh">Enquete: <strong>"Como você descreveria sua equipe hoje?"</strong> Engajada / No automático</div></div>
+            <div class="st-item"><div class="st-num d">3</div><div class="st-txt wh">Bastidor real de uma dinâmica de treinamento, sem legenda, só o momento</div></div>
+            <div class="st-item"><div class="st-num d">4</div><div class="st-txt wh">Frase: <strong>"Equipe que se percebe muda o jeito de atender."</strong></div></div>
+            <div class="st-item"><div class="st-num y">5</div><div class="st-txt wh"><strong>CTA:</strong> "Me chama no direct ou acessa o link da bio." <span class="st-cta">CTA</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="seq-card dark-card">
+        <div class="seq-head dark-head">
+          <span class="seq-n yel">Seq. 6</span>
+          <span class="seq-obj-badge edu">Posicionamento</span>
+          <span class="seq-conexao">Carrossel "chefe que grita"</span>
+        </div>
+        <div class="seq-body">
+          <p class="seq-objetivo wh">Reforçar autoridade e coletar dores reais para conteúdo futuro.</p>
+          <div class="story-list">
+            <div class="st-item"><div class="st-num d">1</div><div class="st-txt wh">Repost do carrossel com texto: <strong>"Salva esse, você vai querer reler"</strong></div></div>
+            <div class="st-item"><div class="st-num d">2</div><div class="st-txt wh">Caixinha: <strong>"Qual o maior desafio que você enfrenta como líder hoje?"</strong></div></div>
+            <div class="st-item"><div class="st-num d">3</div><div class="st-txt wh">Responde uma pergunta real da caixinha em vídeo curto ou texto</div></div>
+            <div class="st-item"><div class="st-num y">4</div><div class="st-txt wh"><strong>CTA:</strong> "Me chama no direct ou acessa o link da bio." <span class="st-cta">CTA</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEMANA 4 -->
+<section class="stories-sec light">
+  <div class="stories-inner">
+    <div class="sem-header reveal">
+      <span class="sem-badge">📱 Semana 4</span>
+      <h3 class="sem-h3 dk">Stories conectados ao <em>Carrossel NR1 (3 sinais)</em> e ao <em>conteúdo de setor público</em></h3>
+      <p class="sem-sub dk">2 sequências · venda direta + prova social</p>
+    </div>
+    <div class="seq-grid reveal">
+      <div class="seq-card light-card">
+        <div class="seq-head light-head">
+          <span class="seq-n dark">Seq. 7</span>
+          <span class="seq-obj-badge vnd">Venda Direta</span>
+          <span class="seq-conexao dk">Carrossel "3 sinais NR1"</span>
+        </div>
+        <div class="seq-body">
+          <p class="seq-objetivo dk">Converter quem leu os 3 sinais e ainda está em dúvida.</p>
+          <div class="story-list">
+            <div class="st-item"><div class="st-num m">1</div><div class="st-txt dk">Repost do carrossel com: <strong>"Você se identificou com algum desses sinais?"</strong></div></div>
+            <div class="st-item"><div class="st-num m">2</div><div class="st-txt dk">Enquete: <strong>"Sua empresa já tem a documentação exigida pela lei?"</strong> Sim / Não / Não sabia</div></div>
+            <div class="st-item"><div class="st-num m">3</div><div class="st-txt dk">Dado direto: <strong>"Empresa sem documentação está exposta a multa e processo trabalhista."</strong></div></div>
+            <div class="st-item"><div class="st-num m">4</div><div class="st-txt dk">Print de depoimento real ou bastidor de diagnóstico sendo feito</div></div>
+            <div class="st-item"><div class="st-num y">5</div><div class="st-txt dk"><strong>CTA:</strong> "Me chama agora no direct ou acessa o link da bio." <span class="st-cta">CTA</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="seq-card light-card">
+        <div class="seq-head light-head">
+          <span class="seq-n dark">Seq. 8</span>
+          <span class="seq-obj-badge ps">Prova Social</span>
+          <span class="seq-conexao dk">Setor público · prospecção</span>
+        </div>
+        <div class="seq-body">
+          <p class="seq-objetivo dk">Atrair outros gestores públicos da região missioneira.</p>
+          <div class="story-list">
+            <div class="st-item"><div class="st-num m">1</div><div class="st-txt dk">Foto de bastidor do treinamento da Prefeitura de São Miguel das Missões</div></div>
+            <div class="st-item"><div class="st-num m">2</div><div class="st-txt dk">Print de depoimento de um dos secretários (com autorização)</div></div>
+            <div class="st-item"><div class="st-num m">3</div><div class="st-txt dk">Enquete: <strong>"Você trabalha no setor público?"</strong> Sim / Não</div></div>
+            <div class="st-item"><div class="st-num y">4</div><div class="st-txt dk"><strong>CTA:</strong> "Gestor público? Me chama no direct ou acessa o link da bio." <span class="st-cta">CTA</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TABELA -->
+<section class="tabela">
+  <div class="tab-inner">
+    <span class="sec-label">Resumo</span>
+    <h2 class="sec-h2">Calendário completo — <em>4 semanas</em></h2>
+    <table class="tab">
+      <thead><tr><th>Sem.</th><th>Formato</th><th>Conteúdo</th><th>Objetivo</th><th>CTA</th></tr></thead>
+      <tbody>
+        <tr class="sem-divider"><td colspan="5">Semana 1</td></tr>
+        <tr><td>1</td><td><span class="b-r">Reel R1</span></td><td>Quanto você perdeu esse mês com funcionário que entrou e saiu?</td><td>Venda</td><td>Direct ou link na bio</td></tr>
+        <tr><td>1</td><td><span class="b-c">Carrossel C1</span></td><td>Ele nunca falta, nunca reclama, e mesmo assim...</td><td>Educação</td><td>Direct ou link na bio</td></tr>
+        <tr><td>1</td><td><span class="b-st">Stories Seq.1</span></td><td>Enquete + caixinha conectada ao R1</td><td>Engajamento</td><td>Direct ou link na bio</td></tr>
+        <tr><td>1</td><td><span class="b-st">Stories Seq.2</span></td><td>Print + bastidor conectado ao C1</td><td>Educação</td><td>Direct ou link na bio</td></tr>
+        <tr class="sem-divider"><td colspan="5">Semana 2</td></tr>
+        <tr><td>2</td><td><span class="b-r">Reel R2</span></td><td>Desde 2025, sua empresa pode ser multada</td><td>Venda · NR1</td><td>Direct ou link na bio</td></tr>
+        <tr><td>2</td><td><span class="b-c">Carrossel C2</span></td><td>Sua prefeitura já tem o mapeamento que a lei exige?</td><td>Setor público</td><td>Direct ou link na bio</td></tr>
+        <tr><td>2</td><td><span class="b-st">Stories Seq.3</span></td><td>Enquete NR1 + agenda de diagnósticos</td><td>Venda</td><td>Direct ou link na bio</td></tr>
+        <tr><td>2</td><td><span class="b-st">Stories Seq.4</span></td><td>Bastidores Prefeitura + depoimento</td><td>Prova social</td><td>Direct ou link na bio</td></tr>
+        <tr class="sem-divider"><td colspan="5">Semana 3</td></tr>
+        <tr><td>3</td><td><span class="b-r">Reel R3</span></td><td>Servidor desmotivado também é resultado de gestão</td><td>Setor público</td><td>Direct ou link na bio</td></tr>
+        <tr><td>3</td><td><span class="b-c">Carrossel</span></td><td>Chefe que grita não lidera</td><td>Liderança</td><td>Direct ou link na bio</td></tr>
+        <tr><td>3</td><td><span class="b-st">Stories Seq.5</span></td><td>Enquete + bastidor de dinâmica</td><td>Engajamento</td><td>Direct ou link na bio</td></tr>
+        <tr><td>3</td><td><span class="b-st">Stories Seq.6</span></td><td>Caixinha de liderança + resposta</td><td>Posicionamento</td><td>Direct ou link na bio</td></tr>
+        <tr class="sem-divider"><td colspan="5">Semana 4</td></tr>
+        <tr><td>4</td><td><span class="b-c">Carrossel</span></td><td>5 sinais de que sua empresa pode ser multada</td><td>NR1 · Urgência</td><td>Direct ou link na bio</td></tr>
+        <tr><td>4</td><td><span class="b-c">Carrossel</span></td><td>Servidor público desmotivado tem solução</td><td>Setor público</td><td>Direct ou link na bio</td></tr>
+        <tr><td>4</td><td><span class="b-st">Stories Seq.7</span></td><td>Enquete NR1 + dado direto</td><td>Venda direta</td><td>Direct ou link na bio</td></tr>
+        <tr><td>4</td><td><span class="b-st">Stories Seq.8</span></td><td>Depoimento secretário + enquete setor público</td><td>Prova social</td><td>Direct ou link na bio</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-fim">
+  <div style="position:absolute;top:50%;left:50%;width:600px;height:600px;opacity:.04;pointer-events:none;transform:translate(-50%,-50%);"><svg viewBox="0 0 500 500" fill="none" style="width:100%;height:100%;animation:spinf 90s linear infinite;"><g stroke="#F5A623" stroke-width=".5"><circle cx="250" cy="250" r="240"/><circle cx="250" cy="250" r="185"/><circle cx="250" cy="250" r="130"/><ellipse cx="250" cy="70" rx="18" ry="65" transform="rotate(0 250 250)"/><ellipse cx="250" cy="70" rx="18" ry="65" transform="rotate(30 250 250)"/><ellipse cx="250" cy="70" rx="18" ry="65" transform="rotate(60 250 250)"/><ellipse cx="250" cy="70" rx="18" ry="65" transform="rotate(90 250 250)"/><ellipse cx="250" cy="70" rx="18" ry="65" transform="rotate(120 250 250)"/><ellipse cx="250" cy="70" rx="18" ry="65" transform="rotate(150 250 250)"/><ellipse cx="250" cy="70" rx="18" ry="65" transform="rotate(180 250 250)"/><ellipse cx="250" cy="70" rx="18" ry="65" transform="rotate(210 250 250)"/><ellipse cx="250" cy="70" rx="18" ry="65" transform="rotate(240 250 250)"/><ellipse cx="250" cy="70" rx="18" ry="65" transform="rotate(270 250 250)"/><ellipse cx="250" cy="70" rx="18" ry="65" transform="rotate(300 250 250)"/><ellipse cx="250" cy="70" rx="18" ry="65" transform="rotate(330 250 250)"/></g></svg></div>
+  <div class="bfly" style="top:12%;left:6%;width:54px;animation:fl3 5s ease-in-out infinite;animation-delay:.6s;"><svg viewBox="0 0 80 60" fill="none"><path d="M40 30 Q20 5 5 15 Q0 30 20 35 Q30 38 40 30Z" fill="#F5A623" opacity=".55"/><path d="M40 30 Q60 5 75 15 Q80 30 60 35 Q50 38 40 30Z" fill="#F5A623" opacity=".38"/><path d="M40 30 Q22 50 8 44 Q4 30 22 28 Q31 27 40 30Z" fill="#F5A623" opacity=".22"/><path d="M40 30 Q58 50 72 44 Q76 30 58 28 Q49 27 40 30Z" fill="#F5A623" opacity=".12"/></svg></div>
+  <div class="bfly" style="bottom:14%;right:5%;width:42px;animation:fl1 7s ease-in-out infinite;animation-delay:2.5s;"><svg viewBox="0 0 80 60" fill="none"><path d="M40 30 Q20 5 5 15 Q0 30 20 35 Q30 38 40 30Z" fill="#F5A623" opacity=".45"/><path d="M40 30 Q60 5 75 15 Q80 30 60 35 Q50 38 40 30Z" fill="#F5A623" opacity=".3"/><path d="M40 30 Q22 50 8 44 Q4 30 22 28 Q31 27 40 30Z" fill="#F5A623" opacity=".18"/><path d="M40 30 Q58 50 72 44 Q76 30 58 28 Q49 27 40 30Z" fill="#F5A623" opacity=".1"/></svg></div>
+  <div class="cta-fim-inner reveal">
+    <h2>Um mês inteiro <em>pronto para executar.</em></h2>
+    <p>Análise do perfil real, 2 carrosséis novos, 3 reels com roteiro completo e 8 sequências de stories para as 4 semanas. É só produzir e publicar.</p>
+    <a href="https://instagram.com/simonewelterb" target="_blank" class="btn-y">Ver perfil no Instagram</a>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-logo">Simone Welter <em>Bicca</em></div>
+  <div class="foot-txt">Plano Mensal Completo · @simonewelterb</div>
+  <a href="https://instagram.com/simonewelterb" class="foot-ig">@simonewelterb</a>
+</footer>
+
+</div>
+<script>
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('visible');io.unobserve(x.target);}});},{threshold:.1});
+  els.forEach(function(el){io.observe(el);});
+})();
+</script>
+</body>
+</html>
